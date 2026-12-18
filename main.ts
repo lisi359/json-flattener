@@ -38,8 +38,10 @@ function solve(buf) {
   const cols = [...colSet].sort();
   const idx = new Map();
   for (let i = 0; i < cols.length; i++) idx.set(cols[i], i);
-  const esc = s => (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r'))
-    ? '"' + s.replaceAll('"', '""') + '"' : s;
+  const esc = s => {
+    if (s.indexOf(',') < 0 && s.indexOf('"') < 0 && s.indexOf('\n') < 0 && s.indexOf('\r') < 0) return s;
+    return '"' + s.replaceAll('"', '""') + '"';
+  };
   const out = [cols.map(esc).join(',')];
   const cells = new Array(cols.length);
   for (const pairs of rows) {
